@@ -1,0 +1,294 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px '.AppleSystemUIFontMonospaced'; color: #535353; -webkit-text-stroke: #535353; background-color: #d9f2e2}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px '.AppleSystemUIFontMonospaced'; color: #535353; -webkit-text-stroke: #535353; background-color: #d9f2e2; min-height: 15.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>place-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 24px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body.flash::after {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>content: "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inset: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pointer-events: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>radial-gradient(circle at center, rgba(255, 255, 255, 0.22), transparent 26%),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>linear-gradient(180deg, rgba(255, 77, 141, 0.18), rgba(122, 92, 255, 0.12));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>animation: screenFlash 420ms ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>z-index: 80;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.shell {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #fff2fb;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-layer {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inset: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>z-index: 120;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>place-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 32px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>radial-gradient(circle at center, rgba(255, 77, 141, 0.16), transparent 28%),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>linear-gradient(180deg, rgba(8, 8, 14, 0.56), rgba(6, 6, 12, 0.92));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(8px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>visibility: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pointer-events: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: opacity 180ms ease, visibility 180ms ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-layer.show {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>visibility: visible;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-backword,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-main,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-sub {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateY(18px) scale(0.96);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-backword {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inset: auto 24px auto 24px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: clamp(4rem, 12vw, 11rem);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 800;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: -0.08em;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255, 255, 255, 0.06);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>filter: blur(1px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: min(100%, 1100px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 44px 38px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 30px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(17, 15, 27, 0.86), rgba(11, 10, 18, 0.94));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-card::before {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>content: "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inset: -30% 30% auto -20%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 220px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle, rgba(122, 92, 255, 0.34), transparent 60%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>filter: blur(20px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-tag {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.12);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255, 255, 255, 0.05);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #ffd5e5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 13px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.08em;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-tag::before {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>content: "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, var(--accent), #ffd1e4);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 18px rgba(255, 77, 141, 0.8);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-main {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 26px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: clamp(2rem, 5vw, 4.8rem);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: -0.06em;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 800;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 12ch;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-wrap: balance;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-sub {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 36ch;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #d0c7e5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: clamp(1rem, 2vw, 1.35rem);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.8;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-wrap: balance;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-layer.show .impact-backword {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>animation: impactIn 460ms cubic-bezier(.2,.7,.2,1) forwards;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-layer.show .impact-main {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>animation: impactIn 520ms cubic-bezier(.16,.84,.24,1) 90ms forwards;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.impact-layer.show .impact-sub {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>animation: impactIn 520ms cubic-bezier(.16,.84,.24,1) 170ms forwards;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes fadeUp {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>from {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes impactIn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>from {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>transform: translateY(18px) scale(0.96);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>to {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>opacity: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>transform: translateY(0) scale(1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes screenFlash {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>from {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>opacity: 0.95;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>to {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 840px) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.layout {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>grid-template-columns: 1fr;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;aside class="impact-layer" id="impactLayer" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="impact-card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="impact-tag" id="impactTag"&gt;第0击 · 毒舌模式&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="impact-backword" id="impactBackword"&gt;EMOTIONAL DAMAGE&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="impact-main" id="impactMain"&gt;准备接招&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="impact-sub" id="impactSub"&gt;真正的暴击应该铺满整个屏幕，而不是缩在角落里讲道理。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/aside&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const modePreview = document.getElementById("modePreview");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const hitCount = document.getElementById("hitCount");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const meterText = document.getElementById("meterText");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const generateBtn = document.getElementById("generateBtn");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const modeButtons = [...document.querySelectorAll(".mode-btn")];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const impactLayer = document.getElementById("impactLayer");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const impactTag = document.getElementById("impactTag");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const impactBackword = document.getElementById("impactBackword");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const impactMain = document.getElementById("impactMain");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const impactSub = document.getElementById("impactSub");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const modeCopy = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>"毒舌": {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let hits = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let shield = 100;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let finished = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let impactTimer = null;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function updateMode(mode) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentMode = mode;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function triggerFlash() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.body.classList.remove("flash");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>void document.body.offsetWidth;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.body.classList.add("flash");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>window.setTimeout(() =&gt; document.body.classList.remove("flash"), 420);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function showImpact(mainText, subText) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const backwords = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"毒舌": "CRITICAL HIT",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"搞笑": "HAHA HIT",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"冷静": "REALITY CHECK"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactTag.textContent = `第${hits}击 · ${currentMode}模式`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactBackword.textContent = backwords[currentMode];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactMain.textContent = mainText;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactSub.textContent = subText;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactLayer.classList.remove("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>void impactLayer.offsetWidth;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactLayer.classList.add("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactLayer.setAttribute("aria-hidden", "false");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>triggerFlash();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>window.clearTimeout(impactTimer);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactTimer = window.setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>impactLayer.classList.remove("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>impactLayer.setAttribute("aria-hidden", "true");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}, 1800);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function splitMessage(message) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cleaned = message.replace(/^关于“.*?”：/, "").trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cutIndex = cleaned.search(/[，。！？]/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (cutIndex === -1) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>main: cleaned,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>sub: `关于“${troubleInput.value.trim()}”的最新暴击已送达。`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>main: cleaned.slice(0, cutIndex + 1),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>sub: cleaned.slice(cutIndex + 1).trim() || `关于“${troubleInput.value.trim()}”的最新暴击已送达。`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function animateResult(message) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>resultText.classList.remove("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>void resultText.offsetWidth;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>resultText.textContent = message;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>resultText.classList.add("show");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const { main, sub } = splitMessage(message);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showImpact(main, sub);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function nextDamage() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>impactLayer.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactLayer.classList.remove("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>impactLayer.setAttribute("aria-hidden", "true");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>window.clearTimeout(impactTimer);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>updateMode(currentMode);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>updateShieldUI();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+</body>
+</html>
