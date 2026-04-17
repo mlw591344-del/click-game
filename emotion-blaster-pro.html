@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>情绪暴击机Pro</title>
+  <style>
+    :root {
+      --bg: #0b0a12;
+      --panel: rgba(20, 19, 31, 0.88);
+      --panel-2: rgba(33, 30, 49, 0.72);
+      --text: #f5f1ff;
+      --muted: #9f96b7;
+      --accent: #ff4d8d;
+      --accent-2: #7a5cff;
+      --accent-3: #22c1c3;
+      --danger: #ff7b54;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(122, 92, 255, 0.3), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(255, 77, 141, 0.18), transparent 24%),
+        radial-gradient(circle at 80% 85%, rgba(34, 193, 195, 0.16), transparent 26%),
+        linear-gradient(180deg, #09080f 0%, #100d1b 46%, #0a0911 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    body.flash::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.22), transparent 26%),
+        linear-gradient(180deg, rgba(255, 77, 141, 0.18), rgba(122, 92, 255, 0.12));
+      animation: screenFlash 420ms ease;
+      z-index: 80;
+    }
+
+    .shell {
+      width: min(100%, 980px);
+      background: linear-gradient(180deg, rgba(18, 16, 29, 0.95), rgba(12, 11, 20, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .shell::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.2), transparent 30%, transparent 70%, rgba(122, 92, 255, 0.28));
+      z-index: -1;
+      filter: blur(26px);
+      opacity: 0.9;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 680px;
+    }
+
+    .hero,
+    .panel {
+      padding: 38px;
+    }
+
+    .hero {
+      position: relative;
+      border-right: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 55%),
+        linear-gradient(135deg, rgba(122, 92, 255, 0.08), rgba(255, 77, 141, 0.02));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #f8d9ea;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #ffbcdf);
+      box-shadow: 0 0 16px rgba(255, 77, 141, 0.9);
+    }
+
+    h1 {
+      margin: 24px 0 14px;
+      font-size: clamp(2.3rem, 4vw, 4rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 34ch;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .stats {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2,
+    .card h3 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .modes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn,
+    .generate-btn {
+      border: 1px solid transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    }
+
+    .mode-btn {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+    }
+
+    .mode-btn:hover,
+    .mode-btn:focus-visible,
+    .generate-btn:hover,
+    .generate-btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.25), rgba(122, 92, 255, 0.28));
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 24px rgba(122, 92, 255, 0.18);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      padding: 16px 18px;
+      font: inherit;
+      line-height: 1.7;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: rgba(255, 77, 141, 0.45);
+      box-shadow: 0 0 0 4px rgba(255, 77, 141, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .generate-btn {
+      width: 100%;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 16px 30px rgba(122, 92, 255, 0.24);
+    }
+
+    .generate-btn:hover,
+    .generate-btn:focus-visible {
+      box-shadow: 0 18px 34px rgba(255, 77, 141, 0.28);
+      filter: saturate(1.08);
+    }
+
+    .generate-btn:active {
+      transform: translateY(1px) scale(0.996);
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .meter-head span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meter {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-3), #88dcff 20%, var(--accent-2) 58%, var(--accent) 100%);
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.14);
+      transition: width 280ms ease;
+    }
+
+    .result-box {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .combo {
+      color: #ffb8d3;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .result {
+      margin: 0;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .result.show {
+      animation: fadeUp 420ms ease forwards;
+    }
+
+    .hint {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .terminal {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #d7d0ea;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .terminal strong {
+      color: #fff2fb;
+    }
+
+    .impact-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background:
+        radial-gradient(circle at center, rgba(255, 77, 141, 0.16), transparent 28%),
+        linear-gradient(180deg, rgba(8, 8, 14, 0.56), rgba(6, 6, 12, 0.92));
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    .impact-layer.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .impact-backword,
+    .impact-main,
+    .impact-sub {
+      margin: 0;
+      text-align: center;
+      transform: translateY(18px) scale(0.96);
+      opacity: 0;
+    }
+
+    .impact-backword {
+      position: absolute;
+      inset: auto 24px auto 24px;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 800;
+      letter-spacing: -0.08em;
+      color: rgba(255, 255, 255, 0.06);
+      text-transform: uppercase;
+      filter: blur(1px);
+    }
+
+    .impact-card {
+      width: min(100%, 1100px);
+      padding: 44px 38px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(17, 15, 27, 0.86), rgba(11, 10, 18, 0.94));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% 30% auto -20%;
+      height: 220px;
+      background: radial-gradient(circle, rgba(122, 92, 255, 0.34), transparent 60%);
+      filter: blur(20px);
+    }
+
+    .impact-tag {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffd5e5;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .impact-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #ffd1e4);
+      box-shadow: 0 0 18px rgba(255, 77, 141, 0.8);
+    }
+
+    .impact-main {
+      position: relative;
+      margin-top: 26px;
+      font-size: clamp(2rem, 5vw, 4.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.06em;
+      font-weight: 800;
+      max-width: 12ch;
+      text-wrap: balance;
+    }
+
+    .impact-sub {
+      position: relative;
+      margin-top: 18px;
+      max-width: 36ch;
+      color: #d0c7e5;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      line-height: 1.8;
+      text-wrap: balance;
+    }
+
+    .impact-layer.show .impact-backword {
+      animation: impactIn 460ms cubic-bezier(.2,.7,.2,1) forwards;
+    }
+
+    .impact-layer.show .impact-main {
+      animation: impactIn 520ms cubic-bezier(.16,.84,.24,1) 90ms forwards;
+    }
+
+    .impact-layer.show .impact-sub {
+      animation: impactIn 520ms cubic-bezier(.16,.84,.24,1) 170ms forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes impactIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes screenFlash {
+      from {
+        opacity: 0.95;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero,
+      .panel {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="layout">
+      <section class="hero">
+        <div class="eyebrow">Emotional Damage Control Lab</div>
+        <h1>情绪暴击机<br>Pro</h1>
+        <p class="subtitle">
+          一个有点暗黑、有点戏剧化、但又能把你从情绪漩涡里拽出来的网页小装置。
+          你负责输入烦恼，它负责连续开火。
+        </p>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-label">当前模式</div>
+            <div class="stat-value" id="modePreview">毒舌</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">连击次数</div>
+            <div class="stat-value" id="hitCount">0 击</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">心理防线</div>
+            <div class="stat-value" id="shieldValue">100%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">状态判定</div>
+            <div class="stat-value" id="statusText">还能扛</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <section class="card">
+          <h2>模式选择</h2>
+          <div class="modes" id="modeGroup">
+            <button class="mode-btn active" data-mode="毒舌">毒舌</button>
+            <button class="mode-btn" data-mode="搞笑">搞笑</button>
+            <button class="mode-btn" data-mode="冷静">冷静</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>输入烦恼</h2>
+          <textarea id="troubleInput" placeholder="比如：今天开会被反复打断、消息回不完、感觉自己像个无限续杯的情绪垃圾桶。"></textarea>
+          <div style="height: 14px;"></div>
+          <button class="generate-btn" id="generateBtn">开始暴击</button>
+        </section>
+
+        <section class="card">
+          <div class="meter-head">
+            <strong>心理防线值</strong>
+            <span id="meterText">100 / 100</span>
+          </div>
+          <div class="meter">
+            <div class="meter-bar" id="meterBar"></div>
+          </div>
+        </section>
+
+        <section class="card result-box">
+          <div>
+            <div class="combo" id="comboLabel">第0击</div>
+            <p class="result show" id="resultText">等你输入烦恼，我再决定先温柔处理，还是直接上强度。</p>
+          </div>
+          <div class="terminal" id="modeNote">
+            <strong>模式说明：</strong>毒舌模式会毫不客气，搞笑模式会故意离谱，冷静模式则负责帮你把脑内风暴整理成句子。
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <aside class="impact-layer" id="impactLayer" aria-hidden="true">
+    <div class="impact-card">
+      <div class="impact-tag" id="impactTag">第0击 · 毒舌模式</div>
+      <p class="impact-backword" id="impactBackword">EMOTIONAL DAMAGE</p>
+      <p class="impact-main" id="impactMain">准备接招</p>
+      <p class="impact-sub" id="impactSub">真正的暴击应该铺满整个屏幕，而不是缩在角落里讲道理。</p>
+    </div>
+  </aside>
+
+  <script>
+    const modePreview = document.getElementById("modePreview");
+    const hitCount = document.getElementById("hitCount");
+    const shieldValue = document.getElementById("shieldValue");
+    const statusText = document.getElementById("statusText");
+    const comboLabel = document.getElementById("comboLabel");
+    const resultText = document.getElementById("resultText");
+    const modeNote = document.getElementById("modeNote");
+    const troubleInput = document.getElementById("troubleInput");
+    const meterBar = document.getElementById("meterBar");
+    const meterText = document.getElementById("meterText");
+    const generateBtn = document.getElementById("generateBtn");
+    const modeButtons = [...document.querySelectorAll(".mode-btn")];
+    const impactLayer = document.getElementById("impactLayer");
+    const impactTag = document.getElementById("impactTag");
+    const impactBackword = document.getElementById("impactBackword");
+    const impactMain = document.getElementById("impactMain");
+    const impactSub = document.getElementById("impactSub");
+
+    const modeCopy = {
+      "毒舌": {
+        note: "毒舌模式已启动：它不会照顾你的玻璃心，但会帮你把问题看得更尖锐。",
+        lines: [
+          "你这不是遇到问题，你这是把别人的破事兼职成了自己的主线任务。",
+          "先别急着怀疑人生，很多烂局面只是因为有人业务能力配不上他们的麦克风音量。",
+          "烦恼这么大声，未必说明你差，可能只是周围的人太会制造噪音。",
+          "你不是不行，你只是站在一群低效剧情 NPC 中间，被迫显得很忙。",
+          "这事最离谱的部分不是它发生了，是你居然还在认真反思是不是自己错得太礼貌。 "
+        ],
+        finisher: "心理防线清零：别再给烂人烂事开 VIP 通道了，你的人生不是他们的情绪回收站。"
+      },
+      "搞笑": {
+        note: "搞笑模式已启动：不保证解决问题，但保证让问题先社死一下。",
+        lines: [
+          "你这个烦恼像极了凌晨两点点的外卖，明知不靠谱，还是准时送达。",
+          "别怕，这事放到宇宙尺度上看，也就是一粒会开会的瓜子壳。",
+          "建议给这段破情绪配个综艺音效，不然它真以为自己是什么年度大戏。",
+          "你现在的状态像手机剩 3% 电还开着五个后台，但好消息是你至少比后台清醒。",
+          "这烦恼要是能参加选秀，第一轮就会因为戏太多被导师请下台。"
+        ],
+        finisher: "心理防线归零：别演了，今天的终极任务是活下来、吃点好吃的，然后把这坨破事发配边疆。"
+      },
+      "冷静": {
+        note: "冷静模式已启动：我们不扩大情绪，只把问题从脑内雾气里拖出来摆平。",
+        lines: [
+          "你现在难受，并不等于事情已经失控，先把事实和想象分开。",
+          "把烦恼拆开看，它通常没有你脑内联想出来的灾难版本那么庞大。",
+          "你不需要立刻赢下全部，只需要先处理最靠近你的那一步。",
+          "先暂停自责，情绪只是提醒，不是判决书。",
+          "把今天能做的动作缩到最小，哪怕只推进 10%，也比在脑内循环 100 次有用。"
+        ],
+        finisher: "心理防线归零：你已经够努力了，现在先停一下，呼吸、喝水、睡觉，剩下的明天再打。"
+      }
+    };
+
+    let currentMode = "毒舌";
+    let hits = 0;
+    let shield = 100;
+    let finished = false;
+    let impactTimer = null;
+
+    function updateMode(mode) {
+      currentMode = mode;
+      modePreview.textContent = mode;
+      modeNote.innerHTML = `<strong>模式说明：</strong>${modeCopy[mode].note}`;
+      modeButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.mode === mode);
+      });
+    }
+
+    function updateShieldUI() {
+      shield = Math.max(0, shield);
+      shieldValue.textContent = `${shield}%`;
+      meterText.textContent = `${shield} / 100`;
+      meterBar.style.width = `${shield}%`;
+
+      if (shield > 60) {
+        statusText.textContent = "还能扛";
+      } else if (shield > 25) {
+        statusText.textContent = "有点裂开";
+      } else if (shield > 0) {
+        statusText.textContent = "濒临破防";
+      } else {
+        statusText.textContent = "全面失守";
+      }
+    }
+
+    function triggerFlash() {
+      document.body.classList.remove("flash");
+      void document.body.offsetWidth;
+      document.body.classList.add("flash");
+      window.setTimeout(() => document.body.classList.remove("flash"), 420);
+    }
+
+    function showImpact(mainText, subText) {
+      const backwords = {
+        "毒舌": "CRITICAL HIT",
+        "搞笑": "HAHA HIT",
+        "冷静": "REALITY CHECK"
+      };
+
+      impactTag.textContent = `第${hits}击 · ${currentMode}模式`;
+      impactBackword.textContent = backwords[currentMode];
+      impactMain.textContent = mainText;
+      impactSub.textContent = subText;
+
+      impactLayer.classList.remove("show");
+      void impactLayer.offsetWidth;
+      impactLayer.classList.add("show");
+      impactLayer.setAttribute("aria-hidden", "false");
+      triggerFlash();
+
+      window.clearTimeout(impactTimer);
+      impactTimer = window.setTimeout(() => {
+        impactLayer.classList.remove("show");
+        impactLayer.setAttribute("aria-hidden", "true");
+      }, 1800);
+    }
+
+    function splitMessage(message) {
+      const cleaned = message.replace(/^关于“.*?”：/, "").trim();
+      const cutIndex = cleaned.search(/[，。！？]/);
+      if (cutIndex === -1) {
+        return {
+          main: cleaned,
+          sub: `关于“${troubleInput.value.trim()}”的最新暴击已送达。`
+        };
+      }
+
+      return {
+        main: cleaned.slice(0, cutIndex + 1),
+        sub: cleaned.slice(cutIndex + 1).trim() || `关于“${troubleInput.value.trim()}”的最新暴击已送达。`
+      };
+    }
+
+    function animateResult(message) {
+      resultText.classList.remove("show");
+      void resultText.offsetWidth;
+      resultText.textContent = message;
+      resultText.classList.add("show");
+
+      const { main, sub } = splitMessage(message);
+      showImpact(main, sub);
+    }
+
+    function nextDamage() {
+      if (shield > 70) return 14;
+      if (shield > 40) return 18;
+      if (shield > 10) return 22;
+      return 100;
+    }
+
+    function buildResponse() {
+      const value = troubleInput.value.trim();
+      const modeData = modeCopy[currentMode];
+
+      if (!value) {
+        animateResult("先把烦恼打出来。连情绪都不肯出场，我怎么帮你暴击它。");
+        comboLabel.textContent = `第${hits}击`;
+        return;
+      }
+
+      hits += 1;
+      hitCount.textContent = `${hits} 击`;
+      comboLabel.textContent = `第${hits}击`;
+
+      if (finished) {
+        animateResult(modeData.finisher);
+        return;
+      }
+
+      shield -= nextDamage();
+      updateShieldUI();
+
+      if (shield <= 0) {
+        finished = true;
+        animateResult(`${modeData.finisher} 另外，关于“${value}”，它没你想的那么配定义你。`);
+        generateBtn.textContent = "终极一句话已触发";
+        return;
+      }
+
+      const pool = modeData.lines;
+      const line = pool[(hits - 1) % pool.length];
+      animateResult(`关于“${value}”：${line}`);
+    }
+
+    modeButtons.forEach((button) => {
+      button.addEventListener("click", () => updateMode(button.dataset.mode));
+    });
+
+    generateBtn.addEventListener("click", buildResponse);
+
+    troubleInput.addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        buildResponse();
+      }
+    });
+
+    impactLayer.addEventListener("click", () => {
+      impactLayer.classList.remove("show");
+      impactLayer.setAttribute("aria-hidden", "true");
+      window.clearTimeout(impactTimer);
+    });
+
+    updateMode(currentMode);
+    updateShieldUI();
+  </script>
+</body>
+</html>
